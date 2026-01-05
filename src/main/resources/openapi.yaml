@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: Payment Initiation API
+  description: API para la migración de servicios de órdenes de pago alineada a BIAN.
+  version: 1.0.0
+paths:
+  /payment-initiation/payment-orders:
+    post:
+      summary: Initiate a payment order
+      operationId: initiatePaymentOrder
+      tags:
+        - PaymentOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentOrderInitiation'
+      responses:
+        '201':
+          description: Payment order created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderResponse'
+
+  /payment-initiation/payment-orders/{id}:
+    get:
+      summary: Retrieve a payment order
+      operationId: getPaymentOrder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderResponse'
+
+  /payment-initiation/payment-orders/{id}/status:
+    get:
+      summary: Retrieve status of a payment order
+      operationId: getPaymentOrderStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderStatusResponse'
+
+components:
+  schemas:
+    PaymentOrderInitiation:
+      type: object
+      required:
+        - externalReference
+        - debtorAccount
+        - creditorAccount
+        - instructedAmount
+      properties:
+        externalReference:
+          type: string
+          example: "EXT-1"
+        debtorAccount:
+          $ref: '#/components/schemas/Account'
+        creditorAccount:
+          $ref: '#/components/schemas/Account'
+        instructedAmount:
+          $ref: '#/components/schemas/Amount'
+        remittanceInformation:
+          type: string
+          example: "Factura 001-123"
+        requestedExecutionDate:
+          type: string
+          format: date
+          example: "2025-10-31"
+
+    Account:
+      type: object
+      required:
+        - iban
+      properties:
+        iban:
+          type: string
+          example: "EC12DEBTOR"
+
+    Amount:
+      type: object
+      required:
+        - amount
+        - currency
+      properties:
+        amount:
+          type: number
+          format: double
+          minimum: 0.1
+          example: 150.75
+        currency:
+          type: string
+          example: "USD"
+
+    PaymentOrderResponse:
+      type: object
+      required:
+        - paymentOrderId
+        - status
+      properties:
+        paymentOrderId:
+          type: string
+        status:
+          type: string
+          enum: [ACCEPTED, SETTLED, PENDING, REJECTED]
+
+    PaymentOrderStatusResponse:
+      type: object
+      required:
+        - paymentOrderId
+        - status
+        - lastUpdate
+      properties:
+        paymentOrderId:
+          type: string
+        status:
+          type: string
+        lastUpdate:
+          type: string
+          format: date-time

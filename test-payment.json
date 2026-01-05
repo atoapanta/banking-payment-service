@@ -1,0 +1,15 @@
+{
+  "externalReference": "EXT-123",
+  "debtorAccount": {
+    "iban": "EC12DEBTOR"
+  },
+  "creditorAccount": {
+    "iban": "EC98CREDITOR"
+  },
+  "instructedAmount": {
+    "amount": 100.00,
+    "currency": "USD"
+  },
+  "remittanceInformation": "Payment for services",
+  "requestedExecutionDate": "2024-12-31"
+}

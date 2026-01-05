@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: banking-payment-service
+  datasource:
+    url: jdbc:h2:file:./data/payments
+    driver-class-name: org.h2.Driver
+    username: alexander
+    password: dev202026
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
